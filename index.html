@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebenoriu lošti</title>
+  <style>
+    :root {
+      --bg: #06101d;
+      --bg-soft: #09182c;
+      --panel: #0b1727;
+      --panel-2: #0f2037;
+      --line: rgba(151, 177, 214, 0.18);
+      --text: #f5f8fc;
+      --muted: #b7c6d8;
+      --green: #4caf39;
+      --blue: #3b82f6;
+      --orange: #e57a1f;
+      --purple: #8b5cf6;
+      --red: #dc3b35;
+      --shadow: 0 14px 34px rgba(0,0,0,0.34);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 0%, #10345f 0%, transparent 25%),
+        radial-gradient(circle at 100% 10%, #17284a 0%, transparent 20%),
+        linear-gradient(180deg, #07111f 0%, #050c15 100%);
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 20px));
+      margin: 10px auto 28px;
+    }
+
+    .topbar,
+    .hero,
+    .screen,
+    .contact-screen {
+      background: rgba(6, 18, 32, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand img,
+    .mini-brand img {
+      display: block;
+      height: auto;
+    }
+
+    .brand img { width: 165px; }
+    .mini-brand img { width: 135px; }
+
+    .danger-btn,
+    .main-btn,
+    .ghost-btn,
+    .answer-btn,
+    .card-link {
+      transition: transform .15s ease, opacity .15s ease, background .15s ease;
+    }
+
+    .danger-btn:hover,
+    .main-btn:hover,
+    .ghost-btn:hover,
+    .answer-btn:hover,
+    .card-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.98;
+    }
+
+    .danger-btn,
+    .main-btn,
+    .ghost-btn,
+    .answer-btn {
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .danger-btn {
+      background: var(--red);
+      color: white;
+      font-weight: 700;
+      padding: 14px 18px;
+      box-shadow: 0 10px 22px rgba(220,59,53,0.22);
+    }
+
+    .quick-exit {
+      background: #18283d;
+      color: white;
+      font-weight: 700;
+      padding: 14px 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero {
+      margin-top: 14px;
+      padding: 28px 24px 18px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p.sub {
+      margin: 14px auto 0;
+      max-width: 860px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.45;
+    }
+
+    .grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card-link {
+      min-height: 298px;
+      border-radius: 22px;
+      padding: 24px 22px 18px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: var(--shadow);
+    }
+
+    .card-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .card-green  { background: linear-gradient(180deg, #0d2519, #0b1a17); border-color: rgba(76,175,57,.42); }
+    .card-blue   { background: linear-gradient(180deg, #0f2746, #0b1b33); border-color: rgba(59,130,246,.42); }
+    .card-orange { background: linear-gradient(180deg, #392313, #24170c); border-color: rgba(229,122,31,.42); }
+    .card-purple { background: linear-gradient(180deg, #24173f, #16112b); border-color: rgba(139,92,246,.42); }
+
+    .icon {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .ig { background: #52bb3c; }
+    .ib { background: #4d93f7; }
+    .io { background: #e57a1f; }
+    .ip { background: #8b5cf6; }
+
+    .card-link h3 {
+      margin: 0;
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .card-link p {
+      margin: 16px 0 24px;
+      text-align: center;
+      color: #d7e2ef;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .arrow {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      display: grid;
+      place-items: center;
+      margin: auto;
+      font-size: 26px;
+    }
+
+    .info-strip {
+      margin-top: 18px;
+      background: rgba(8, 24, 45, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: #d9e4f0;
+      font-size: 18px;
+    }
+
+    .info-dot {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      font-weight: 700;
+    }
+
+    .screen {
+      margin-top: 14px;
+      padding: 18px 18px 20px;
+      display: none;
+    }
+
+    .screen.active { display: block; }
+
+    .screen-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .left-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .screen-body {
+      margin-top: 12px;
+    }
+
+    .progress-label {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #20314a;
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #57bb3d, #89d14f);
+      transition: width .2s ease;
+    }
+
+    .question {
+      margin: 34px 0 24px;
+      text-align: center;
+      font-size: clamp(25px, 3vw, 40px);
+      line-height: 1.24;
+    }
+
+    .question-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.45;
+      margin-top: -8px;
+      margin-bottom: 24px;
+    }
+
+    .answers {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .answer-btn {
+      background: #11253f;
+      color: white;
+      text-align: left;
+      padding: 18px 20px;
+      font-size: 22px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .controls {
+      display: flex;
+      gap: 14px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .main-btn {
+      background: #3b9c2f;
+      color: white;
+      font-weight: 700;
+      padding: 16px 20px;
+      min-width: 220px;
+      flex: 1;
+    }
+
+    .ghost-btn {
+      background: #12243d;
+      color: white;
+      padding: 16px 20px;
+      min-width: 220px;
+      border: 1px solid rgba(255,255,255,0.1);
+      flex: 1;
+    }
+
+    .result-title {
+      text-align: center;
+      font-size: 24px;
+      margin: 16px 0 18px;
+    }
+
+    .result-card,
+    .tips,
+    .info-box,
+    .route-box {
+      background: #0d1c30;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .scoreline {
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 12px 18px;
+      border-radius: 12px;
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .b-green { background: #2e7d32; }
+    .b-yellow { background: #d97817; }
+    .b-red { background: #d33934; }
+
+    .result-text,
+    .help-intro {
+      color: #dce7f3;
+      font-size: 20px;
+      line-height: 1.55;
+    }
+
+    .tips { margin-top: 16px; }
+    .tips h4 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .tips ul {
+      margin: 0;
+      padding-left: 22px;
+      color: #dce7f3;
+      font-size: 18px;
+      line-height: 1.72;
+    }
+
+    .contact-screen {
+      margin-top: 14px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .contact-top {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-left {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-left h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .contact-left p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .routes {
+      padding: 16px 18px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .route-box h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .route-box p {
+      margin: 0;
+      color: #dce7f3;
+      line-height: 1.55;
+      font-size: 17px;
+    }
+
+    .table-wrap {
+      padding: 16px 18px 18px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      vertical-align: top;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+
+    th {
+      background: rgba(8, 18, 30, 0.75);
+      color: #69d14f;
+      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+    }
+
+    td {
+      background: rgba(7, 19, 34, 0.72);
+      color: #eef4fb;
+    }
+
+    tr:hover td {
+      background: rgba(14, 31, 53, 0.9);
+    }
+
+    .small-muted { color: var(--muted); }
+
+    .tel-link,
+    .email-link {
+      color: #dde8f6;
+      text-decoration: none;
+    }
+
+    .tel-link:hover,
+    .email-link:hover {
+      text-decoration: underline;
+    }
+
+    .helper-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .routes { grid-template-columns: 1fr; }
+      .hero p.sub { font-size: 18px; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 10px); }
+      .grid { grid-template-columns: 1fr; }
+      .brand img { width: 130px; }
+      .mini-brand img { width: 108px; }
+      .question { font-size: 26px; }
+      .answer-btn { font-size: 18px; }
+      .info-strip { font-size: 16px; }
+      .hero p.sub { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <img src="logo.png" alt="Nebenoriu lošti logo">
+      </div>
+      <div class="top-actions">
+        <button class="danger-btn" onclick="openHelp()">⛑ Reikia pagalbos dabar</button>
+        <button class="quick-exit" onclick="quickExit()">Greitas išėjimas</button>
+      </div>
+    </div>
+
+    <section id="homeScreen" class="hero">
+      <h1>Pasitikrinkite, sužinokite, raskite pagalbą</h1>
+      <p class="sub">
+        Ši priemonė skirta savęs įsivertinimui, informavimui ir pagalbos paieškai.<br>
+        Tai nėra medicininė diagnozė.
+      </p>
+
+      <div class="grid">
+        <div class="card-link card-green" onclick="startModule('self')">
+          <div class="icon ig">🛡</div>
+          <h3>Priklausomybės<br>rizikos testas</h3>
+          <p>9 klausimų savęs įsivertinimas apie lošimo elgesį per pastaruosius 12 mėnesių.</p>
+          <div class="arrow">→</div>
+        </div>
+
+        <div class="card-link card-blue" onclick="startModule('knowledge')">
+          <div class="icon ib">🧠</div>
+          <h3>Žinių apie azartinių<br>lošimų pavojų testas</h3>
+          <p>Pasitikrinkite, kaip gerai atpažįstate rizikas, mitus ir pagalbos galimybes.</p>
+          <div class="arrow">→</div>
+        </div>
+
+        <div class="card-link card-orange" onclick="openHelp()">
+          <div class="icon io">🛟</div>
+          <h3>Kur kreiptis<br>pagalbos</h3>
+          <p>Aiški informacija, kur ieškoti pagalbos sau, artimajam ar skubiu atveju.</p>
+          <div class="arrow">→</div>
+        </div>
+
+        <div class="card-link card-purple" onclick="startModule('family')">
+          <div class="icon ip">👥</div>
+          <h3>Testas<br>artimiesiems</h3>
+          <p>Padeda įvertinti, ar artimojo elgesyje gali būti probleminio lošimo ženklų.</p>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+
+      <div class="info-strip">
+        <div class="info-dot">i</div>
+        <div>Jei jums ar jūsų artimajam reikia pagalbos – nelikite vieni. Pagalbos galima ieškoti kuo anksčiau.</div>
+      </div>
+    </section>
+
+    <section id="moduleScreen" class="screen">
+      <div class="screen-top">
+        <div class="left-head">
+          <button class="back-btn" onclick="goHome()">←</button>
+          <div class="mini-brand">
+            <img src="logo.png" alt="Nebenoriu lošti logo">
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="danger-btn" onclick="openHelp()">⛑ Reikia pagalbos dabar</button>
+          <button class="quick-exit" onclick="quickExit()">Greitas išėjimas</button>
+        </div>
+      </div>
+      <div class="screen-body" id="moduleBody"></div>
+    </section>
+
+    <section id="contactsScreen" class="contact-screen">
+      <div class="contact-top">
+        <div class="contact-left">
+          <img src="logo.png" alt="Nebenoriu lošti logo" style="width:130px;">
+          <div>
+            <h2>Pagalbos kontaktai</h2>
+            <p>Kreipkitės į specialistus. Pagalba teikiama konfidencialiai.</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" onclick="goHome()">Grįžti į pradžią</button>
+          <button class="quick-exit" onclick="quickExit()">Greitas išėjimas</button>
+        </div>
+      </div>
+
+      <div class="routes">
+        <div class="route-box">
+          <h3>Pagalba sau</h3>
+          <p>Jei lošimas kelia įtampą, finansinių ar santykių sunkumų, verta kreiptis kuo anksčiau.</p>
+        </div>
+        <div class="route-box">
+          <h3>Pagalba artimajam</h3>
+          <p>Pagalbos gali ieškoti ir partneriai, šeimos nariai, kiti artimieji.</p>
+        </div>
+        <div class="route-box">
+          <h3>Skubiai</h3>
+          <p>Jei kyla krizė, stiprus emocinis sukrėtimas ar pavojus sau ar kitiems, kreipkitės skubios pagalbos nedelsdami.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pavadinimas</th>
+              <th>Adresas</th>
+              <th>Telefono nr.</th>
+              <th>El. paštas</th>
+              <th>Daugiau</th>
+            </tr>
+          </thead>
+          <tbody id="contactRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const contacts = [
+      {
+        name: "AŠ ESU BENDRUOMENĖ",
+        address: "Šv. Stepono g. 37",
+        phone: ["0 699 68409"],
+        email: "info@asesubendruomene.lt",
+        more: ""
+      },
+      {
+        name: "VILNIAUS PSICHOTERAPIJOS IR PSICHOANALIZĖS CENTRAS",
+        address: "Žalgirio g. 90, Vilnius",
+        phone: ["+370 526 07 636"],
+        email: "info@vppc.lt",
+        more: ""
+      },
+      {
+        name: "PSICHOLOGINIŲ KONSULTACIJŲ IR KRIZIŲ ĮVEIKIMO CENTRAS „GERA BŪSENA“",
+        address: "A. Smetonos 3-3, Vilnius",
+        phone: ["+370 698 10309"],
+        email: "",
+        more: ""
+      },
+      {
+        name: "PSICHOLOGINIŲ KONSULTACIJŲ CENTRAS",
+        address: "Trakų g. 13A, Vilnius",
+        phone: ["+370 659 10177", "+370 698 00353"],
+        email: "info@pkc.lt",
+        more: ""
+      },
+      {
+        name: "SENAMIESČIO PSICHIATRIJOS IR PSICHOTERAPIJOS CENTRAS",
+        address: "Pylimo g. 9, Vilnius",
+        phone: ["0 (5 2) 123101", "+37067600131"],
+        email: "sppcentras@gmail.com",
+        more: ""
+      },
+      {
+        name: "KRIZIŲ ĮVEIKIMO CENTRAS",
+        address: "Antakalnio g. 97-47",
+        phone: ["+370 640 51555"],
+        email: "info@krizesiveikimas.lt",
+        more: ""
+      },
+      {
+        name: "ĄŽUOLYNO KLINIKA",
+        address: "Ąžuolyno g. 5A, Vilnius",
+        phone: ["+370 5 246 0827", "+370 699 55656"],
+        email: "info@azuolynoklinika.lt",
+        more: ""
+      },
+      {
+        name: "LOŠIMŲ PRIEŽIŪROS TARNYBA PRIE LIETUVOS RESPUBLIKOS FINANSŲ MINISTERIJOS",
+        address: "Ukmergės g. 222, Vilnius",
+        phone: ["0 5 233 62 41", "+370 609 66676"],
+        email: "pagalba@lpt.lt",
+        more: ""
+      },
+      {
+        name: "RESPUBLIKINĖ VILNIAUS PSICHIATRIJOS LIGONINĖ",
+        address: "Parko 21, Vilnius",
+        phone: ["+370 5 267 1628"],
+        email: "psichiatrija@rvpl.lt",
+        more: ""
+      },
+      {
+        name: "PSICHIKOS SVEIKATOS KLINIKA",
+        address: "Vytenio g. 59, Vilnius",
+        phone: ["+370 5 265 8564", "+370 5 244 2244"],
+        email: "",
+        more: ""
+      },
+      {
+        name: "RESPUBLIKINIO PRIKLAUSOMYBĖS LIGŲ CENTRO VILNIAUS FILIALAS",
+        address: "Gerosios Vilties g. 3, Vilnius",
+        phone: ["0 5 2137808"],
+        email: "registratura@rplc.lt",
+        more: ""
+      }
+    ];
+
+    const modules = {
+      self: {
+        title: "Priklausomybės rizikos testas",
+        subtitle: "Atsakykite apie pastaruosius 12 mėnesių.",
+        type: "risk",
+        answers: [
+          { text: "Niekada", score: 0 },
+          { text: "Kartais", score: 1 },
+          { text: "Dažnai", score: 2 },
+          { text: "Beveik visada", score: 3 }
+        ],
+        questions: [
+          "Ar lošėte daugiau, negu realiai galėjote sau leisti prarasti?",
+          "Ar reikėjo lošti vis didesnėmis sumomis, kad patirtumėte tą patį jausmą?",
+          "Ar grįždavote kitą dieną bandydami atsilošti pralaimėtus pinigus?",
+          "Ar skolindavotės pinigų arba parduodavote ką nors, kad galėtumėte lošti?",
+          "Ar jautėte, kad galbūt turite problemų dėl lošimo?",
+          "Ar lošimas sukėlė jums stresą, nerimą ar kitų sveikatos sunkumų?",
+          "Ar žmonės kritikavo jūsų lošimą arba sakė, kad tai tampa problema?",
+          "Ar dėl lošimo jautėtės kaltas(-a)?",
+          "Ar lošimas sukėlė finansinių sunkumų jums ar jūsų namų ūkiui?"
+        ]
+      },
+
+      knowledge: {
+        title: "Žinių apie azartinių lošimų pavojų testas",
+        subtitle: "Pasirinkite teisingą atsakymą.",
+        type: "knowledge",
+        questions: [
+          {
+            text: "Bandymas atsilošti pralaimėtus pinigus gali būti rizikos ženklas.",
+            answers: [
+              { text: "Tiesa", correct: true },
+              { text: "Netiesa", correct: false }
+            ],
+            explanation: "Bandymas kuo greičiau susigrąžinti pralaimėtus pinigus yra vienas iš dažnų rizikingo lošimo požymių."
+          },
+          {
+            text: "Probleminis lošimas visada greitai ir aiškiai pastebimas aplinkiniams.",
+            answers: [
+              { text: "Tiesa", correct: false },
+              { text: "Netiesa", correct: true }
+            ],
+            explanation: "Problemos dažnai slepiamos, todėl artimieji gali jas pastebėti tik vėliau."
+          },
+          {
+            text: "Pagalbos dėl lošimo sunkumų gali ieškoti ir artimieji.",
+            answers: [
+              { text: "Tiesa", correct: true },
+              { text: "Netiesa", correct: false }
+            ],
+            explanation: "Pagalbos gali kreiptis ne tik pats žmogus, bet ir jo artimieji."
+          },
+          {
+            text: "Lošimo žala gali būti tik finansinė.",
+            answers: [
+              { text: "Tiesa", correct: false },
+              { text: "Netiesa", correct: true }
+            ],
+            explanation: "Žala gali paliesti finansus, santykius, emocinę būseną ir psichikos sveikatą."
+          },
+          {
+            text: "Savęs apribojimo priemonės gali būti viena iš pagalbos formų.",
+            answers: [
+              { text: "Tiesa", correct: true },
+              { text: "Netiesa", correct: false }
+            ],
+            explanation: "Kai kuriems žmonėms ribojimo priemonės padeda sumažinti žalą ir sustiprinti kontrolę."
+          },
+          {
+            text: "Jei žmogus slepia lošimą, vadinasi problema negali būti rimta.",
+            answers: [
+              { text: "Tiesa", correct: false },
+              { text: "Netiesa", correct: true }
+            ],
+            explanation: "Slėpimas pats savaime gali būti svarbus įspėjamasis ženklas."
+          }
+        ]
+      },
+
+      family: {
+        title: "Testas artimiesiems",
+        subtitle: "Atsakykite apie pastebimą artimojo elgesį.",
+        type: "family",
+        answers: [
+          { text: "Ne", score: 0 },
+          { text: "Kartais", score: 1 },
+          { text: "Dažnai", score: 2 },
+          { text: "Labai dažnai", score: 3 }
+        ],
+        questions: [
+          "Ar artimasis slepia informaciją apie pinigus, išlaidas ar lošimą?",
+          "Ar artimasis tampa irzlus, kai kalbama apie pinigus ar lošimą?",
+          "Ar pastebėjote skolas, dažną pinigų trūkumą ar neaiškius finansinius paaiškinimus?",
+          "Ar artimasis žada sustoti, tačiau elgesys kartojasi?",
+          "Ar dėl lošimo kenčia santykiai, kasdienis gyvenimas ar emocinė atmosfera namuose?",
+          "Ar atrodo, kad artimasis lošimą naudoja pabėgti nuo streso, liūdesio ar problemų?"
+        ]
+      }
+    };
+
+    const state = {
+      activeModule: null,
+      index: 0,
+      score: 0,
+      correct: 0,
+      knowledgeFeedback: []
+    };
+
+    const homeScreen = document.getElementById("homeScreen");
+    const moduleScreen = document.getElementById("moduleScreen");
+    const contactsScreen = document.getElementById("contactsScreen");
+    const moduleBody = document.getElementById("moduleBody");
+
+    function normalizePhone(phone) {
+      return phone.replace(/[^\d+]/g, "");
+    }
+
+    function hideAll() {
+      homeScreen.style.display = "none";
+      moduleScreen.classList.remove("active");
+      contactsScreen.style.display = "none";
+    }
+
+    function goHome() {
+      hideAll();
+      homeScreen.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openHelp() {
+      hideAll();
+      contactsScreen.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function quickExit() {
+      window.location.href = "https://www.google.com";
+    }
+
+    function startModule(key) {
+      state.activeModule = key;
+      state.index = 0;
+      state.score = 0;
+      state.correct = 0;
+      state.knowledgeFeedback = [];
+      hideAll();
+      moduleScreen.classList.add("active");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const mod = modules[state.activeModule];
+      const total = mod.questions.length;
+      const percent = Math.round((state.index / total) * 100);
+
+      let questionText = "";
+      let answersHtml = "";
+
+      if (mod.type === "knowledge") {
+        const q = mod.questions[state.index];
+        questionText = q.text;
+        answersHtml = q.answers.map((a, i) => `
+          <button class="answer-btn" onclick="pickAnswer(${i})">${a.text}</button>
+        `).join("");
+      } else {
+        questionText = mod.questions[state.index];
+        answersHtml = mod.answers.map((a, i) => `
+          <button class="answer-btn" onclick="pickAnswer(${i})">${a.text}</button>
+        `).join("");
+      }
+
+      moduleBody.innerHTML = `
+        <div class="progress-label">Klausimas ${state.index + 1} iš ${total}</div>
+        <div class="progress"><div class="bar" style="width:${percent}%"></div></div>
+        <div class="question">${questionText}</div>
+        <div class="question-sub">${mod.subtitle}</div>
+        <div class="answers">${answersHtml}</div>
+        <div class="controls">
+          <button class="ghost-btn" onclick="goHome()">Grįžti į pradžią</button>
+          <button class="danger-btn" onclick="openHelp()">Reikia pagalbos dabar</button>
+        </div>
+      `;
+    }
+
+    function pickAnswer(answerIndex) {
+      const mod = modules[state.activeModule];
+
+      if (mod.type === "knowledge") {
+        const q = mod.questions[state.index];
+        const chosen = q.answers[answerIndex];
+        if (chosen.correct) state.correct++;
+        state.knowledgeFeedback.push({
+          text: q.text,
+          correct: chosen.correct,
+          explanation: q.explanation
+        });
+      } else {
+        const chosen = mod.answers[answerIndex];
+        state.score += chosen.score;
+      }
+
+      state.index++;
+      if (state.index < mod.questions.length) {
+        renderQuestion();
+      } else {
+        renderResult();
+      }
+    }
+
+    function renderResult() {
+      const mod = modules[state.activeModule];
+      let html = `<div class="result-title">Rezultatas</div>`;
+
+      if (mod.type === "risk") {
+        const max = 27;
+        let badgeClass = "b-green";
+        let badgeText = "Nėra arba labai maža rizika";
+        let text = "Jūsų atsakymai nerodo ryškios lošimo rizikos. Vis dėlto verta išlikti atidiems savo įpročiams ir nustatyti aiškias ribas.";
+
+        if (state.score >= 1 && state.score <= 2) {
+          badgeClass = "b-green";
+          badgeText = "Maža rizika";
+          text = "Jūsų atsakymai rodo nedidelę riziką. Gali būti naudinga atkreipti dėmesį į tai, kada ir kodėl lošiate, ir iš anksto nusistatyti ribas.";
+        } else if (state.score >= 3 && state.score <= 7) {
+          badgeClass = "b-yellow";
+          badgeText = "Vidutinė rizika";
+          text = "Jūsų atsakymai rodo vidutinę riziką. Gali būti, kad lošimas jau sukelia tam tikrą žalą ar įtampą, todėl verta pasitarti ir ieškoti pagalbos kuo anksčiau.";
+        } else if (state.score >= 8) {
+          badgeClass = "b-red";
+          badgeText = "Didelė rizika";
+          text = "Jūsų atsakymai rodo didelę riziką. Rekomenduojama nelaukti ir kreiptis pagalbos kuo anksčiau.";
+        }
+
+        html += `
+          <div class="result-card">
+            <div class="result-head">
+              <div class="scoreline">Surinktas balas: ${state.score} iš ${max}</div>
+              <div class="badge ${badgeClass}">${badgeText}</div>
+            </div>
+            <div class="result-text">${text}</div>
+          </div>
+          <div class="tips">
+            <h4>Ką galite padaryti dabar:</h4>
+            <ul>
+              <li>Aptarkite savo situaciją su patikimu žmogumi.</li>
+              <li>Įsivardykite finansines ir laiko ribas.</li>
+              <li>Jei lošimas kelia įtampą ar žalą, kreipkitės pagalbos anksčiau, ne vėliau.</li>
+              <li>Pasinaudokite pagalbos kontaktais ir konsultacijomis.</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      if (mod.type === "knowledge") {
+        const total = mod.questions.length;
+        const percent = Math.round((state.correct / total) * 100);
+        let badgeClass = "b-green";
+        let badgeText = "Geras žinių lygis";
+        let text = "Jūsų atsakymai rodo gerą supratimą apie azartinių lošimų rizikas ir pagalbos galimybes.";
+
+        if (percent < 50) {
+          badgeClass = "b-red";
+          badgeText = "Reikia daugiau žinių";
+          text = "Verta labiau susipažinti su lošimo rizikos ženklais, žala ir tuo, kur kreiptis pagalbos.";
+        } else if (percent < 85) {
+          badgeClass = "b-yellow";
+          badgeText = "Vidutinis žinių lygis";
+          text = "Jūs jau atpažįstate dalį svarbių rizikų, tačiau dar verta sustiprinti žinias apie ankstyvus ženklus ir pagalbos būdus.";
+        }
+
+        html += `
+          <div class="result-card">
+            <div class="result-head">
+              <div class="scoreline">Teisingi atsakymai: ${state.correct} iš ${total}</div>
+              <div class="badge ${badgeClass}">${badgeText}</div>
+            </div>
+            <div class="result-text">${text}</div>
+          </div>
+          <div class="tips">
+            <h4>Trumpi paaiškinimai:</h4>
+            <ul>
+              ${state.knowledgeFeedback.map(item => `
+                <li>
+                  <strong>${item.correct ? "Teisinga" : "Verta įsidėmėti"}:</strong>
+                  ${item.explanation}
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      if (mod.type === "family") {
+        const max = mod.questions.length * 3;
+        let badgeClass = "b-green";
+        let badgeText = "Nedaug rizikos ženklų";
+        let text = "Šiuo metu ryškių probleminio lošimo ženklų pagal jūsų atsakymus matyti nedaug. Vis dėlto verta stebėti situaciją ir kalbėtis atvirai.";
+
+        if (state.score >= 4 && state.score <= 8) {
+          badgeClass = "b-yellow";
+          badgeText = "Galimi rizikos ženklai";
+          text = "Jūsų atsakymai rodo, kad gali būti tam tikrų rizikos ženklų. Gali būti naudinga ieškoti daugiau informacijos ir pasitarti su specialistais.";
+        } else if (state.score >= 9) {
+          badgeClass = "b-red";
+          badgeText = "Ryškūs rizikos ženklai";
+          text = "Jūsų atsakymai rodo ryškius rizikos ženklus. Rekomenduojama neatidėlioti ir kreiptis pagalbos ar konsultacijos dėl tolesnių veiksmų.";
+        }
+
+        html += `
+          <div class="result-card">
+            <div class="result-head">
+              <div class="scoreline">Surinktas balas: ${state.score} iš ${max}</div>
+              <div class="badge ${badgeClass}">${badgeText}</div>
+            </div>
+            <div class="result-text">${text}</div>
+          </div>
+          <div class="tips">
+            <h4>Ką galite padaryti dabar:</h4>
+            <ul>
+              <li>Kalbėkitės ramiai, be kaltinimų ir ultimatumų.</li>
+              <li>Neprisiimkite visų pasekmių tvarkymo vieni.</li>
+              <li>Kreipkitės pagalbos ir dėl savęs, jei situacija jus veikia emociškai.</li>
+              <li>Naudokitės specialistų kontaktais ir konsultacijomis.</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="controls">
+          <button class="main-btn" onclick="openHelp()">Kur kreiptis pagalbos</button>
+          <button class="ghost-btn" onclick="startModule('${state.activeModule}')">Kartoti testą</button>
+        </div>
+        <div class="controls" style="margin-top:12px;">
+          <button class="ghost-btn" onclick="goHome()">Grįžti į pradžią</button>
+        </div>
+        <div class="helper-note">
+          Šis įrankis yra informacinis ir savęs įsivertinimui skirtas sprendimas. Jis nepakeičia specialisto konsultacijos.
+        </div>
+      `;
+
+      moduleBody.innerHTML = html;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderContacts() {
+      const tbody = document.getElementById("contactRows");
+      tbody.innerHTML = contacts.map(c => `
+        <tr>
+          <td>${c.name}</td>
+          <td>${c.address || '<span class="small-muted">–</span>'}</td>
+          <td>
+            ${c.phone && c.phone.length
+              ? c.phone.map(p => `<div><a class="tel-link" href="tel:${normalizePhone(p)}">${p}</a></div>`).join("")
+              : '<span class="small-muted">–</span>'}
+          </td>
+          <td>
+            ${c.email
+              ? `<a class="email-link" href="mailto:${c.email}">${c.email}</a>`
+              : '<span class="small-muted">–</span>'}
+          </td>
+          <td>${c.more || '<span class="small-muted">–</span>'}</td>
+        </tr>
+      `).join("");
+    }
+
+    renderContacts();
+  </script>
+</body>
+</html>
